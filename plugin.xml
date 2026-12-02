@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<plugin xmlns="http://www.willuhn.de/schema/jameica-plugin"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.willuhn.de/schema/jameica-plugin http://www.willuhn.de/schema/jameica-plugin-1.2.xsd"
+        name="HibiscusC24" version="0.1.0" class="de.c24.hibiscus.Plugin">
+
+  <description>Hibiscus-Plugin zur Kontensynchronisation für die C24 Bank (Umsatz- und Saldoabruf per QR-Code-Login)</description>
+  <license>GPL - http://www.gnu.org/copyleft/gpl.html</license>
+
+  <requires jameica="2.10.0+">
+    <import plugin="hibiscus" version="2.10.0+" />
+    <import plugin="Playwright" version="1.50.0+" />
+    <import plugin="org.json" version="20190722+" />
+  </requires>
+
+  <classfinder>
+    <include>HibiscusC24\.jar</include>
+    <include>.*\.class</include>
+  </classfinder>
+</plugin>

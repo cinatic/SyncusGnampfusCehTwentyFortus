@@ -27,6 +27,15 @@ In Jameica unter **Datei → Einstellungen → Plugins → Repositories bearbeit
 
 ---
 
+## Installation & Download
+
+Du kannst das Plugin entweder fertig aus den **GitHub Releases** herunterladen oder selbst bauen:
+
+- **Fertiges Paket (empfohlen):** Das aktuelle `HibiscusC24.zip` vom [letzten GitHub-Release](https://github.com/cinatic/SyncusGnampusCehTwentyFortus/releases/latest) ([Repository](https://github.com/cinatic/SyncusGnampusCehTwentyFortus)) herunterladen und in Jameica über **Datei → Einstellungen → Plugins → Neues Plugin installieren…** einspielen. Danach Jameica neu starten.
+- **Selbst bauen:** Anleitung weiter unten unter *Build & Installation*.
+
+---
+
 ## Einrichtung in Hibiscus
 
 1. In Hibiscus auf **Konten → Konto manuell anlegen** gehen. **Keinen** Haken bei *Offline-Konto* setzen!

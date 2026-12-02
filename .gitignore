@@ -1,0 +1,9 @@
+target/
+dist/
+lib/jameica/
+lib/hibiscus/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
