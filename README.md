@@ -31,7 +31,7 @@ In Jameica unter **Datei → Einstellungen → Plugins → Repositories bearbeit
 
 Du kannst das Plugin entweder fertig aus den **GitHub Releases** herunterladen oder selbst bauen:
 
-- **Fertiges Paket (empfohlen):** Das aktuelle `HibiscusC24.zip` vom [letzten GitHub-Release](https://github.com/cinatic/SyncusGnampusCehTwentyFortus/releases/latest) ([Repository](https://github.com/cinatic/SyncusGnampusCehTwentyFortus)) herunterladen und in Jameica über **Datei → Einstellungen → Plugins → Neues Plugin installieren…** einspielen. Danach Jameica neu starten.
+- **Fertiges Paket (empfohlen):** Das aktuelle `HibiscusC24.zip` vom [letzten GitHub-Release](https://github.com/cinatic/SyncusGnampfusCehTwentyFortus/releases/latest) ([Repository](https://github.com/cinatic/SyncusGnampfusCehTwentyFortus)) herunterladen und in Jameica über **Datei → Einstellungen → Plugins → Neues Plugin installieren…** einspielen. Danach Jameica neu starten.
 - **Selbst bauen:** Anleitung weiter unten unter *Build & Installation*.
 
 ---
@@ -55,7 +55,8 @@ Du kannst das Plugin entweder fertig aus den **GitHub Releases** herunterladen o
 
 ### 1. Compile-Abhängigkeiten holen & bauen
 ```bash
-cd /home/cin/dev/jameica/HibiscusC24
+git clone https://github.com/cinatic/SyncusGnampfusCehTwentyFortus.git
+cd SyncusGnampfusCehTwentyFortus
 chmod +x scripts/fetch-deps.sh
 ./scripts/fetch-deps.sh
 mvn package
