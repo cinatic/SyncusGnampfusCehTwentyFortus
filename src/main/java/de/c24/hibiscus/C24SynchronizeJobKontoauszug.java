@@ -182,9 +182,9 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 
 			log(Level.INFO, "C24 Detailseite geladen (" + page.url() + ").");
 
+			Double domSaldo = extractSaldoFromPage(page);
 			if (fetchSaldo)
 			{
-				Double domSaldo = extractSaldoFromPage(page);
 				if (domSaldo != null)
 				{
 					updateSaldo(konto, domSaldo);
@@ -197,7 +197,7 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 
 			if (fetchUmsatz)
 			{
-				List<Umsatz> domUmsaetze = extractTransactionsFromPage(page, konto);
+				List<Umsatz> domUmsaetze = extractTransactionsFromPage(page, konto, domSaldo);
 				importNeueUmsaetze(konto, domUmsaetze);
 				log(Level.INFO, "Umsaetze aus C24-Detailseite verarbeitet: " + domUmsaetze.size());
 			}
@@ -415,7 +415,7 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 		return null;
 	}
 
-	private List<Umsatz> extractTransactionsFromPage(Page page, Konto konto)
+	private List<Umsatz> extractTransactionsFromPage(Page page, Konto konto, Double startSaldo)
 	{
 		List<Umsatz> result = new ArrayList<>();
 		try
@@ -427,9 +427,10 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 				return result;
 			}
 
-			// Optional weitere Seiten ueber Infinite-Scroll nachladen (max. 5 Runden).
+			// Beim ersten Abruf (kein SaldoDatum) weiter nachladen, damit die gesamte Historie erfasst wird.
+			int maxRounds = (konto.getSaldoDatum() == null) ? 30 : 5;
 			int prevCount = page.locator("app-transaction-list .transaction-link").count();
-			for (int round = 0; round < 5; round++)
+			for (int round = 0; round < maxRounds; round++)
 			{
 				Locator anchor = page.locator("app-infinite-loading-anchor");
 				if (anchor.count() == 0)
@@ -475,6 +476,7 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 
 			JSONArray items = new JSONArray(jsonStr);
 			LocalDate previousDate = null;
+			Double arbeitsSaldo = startSaldo;
 			for (int i = 0; i < items.length(); i++)
 			{
 				JSONObject item = items.getJSONObject(i);
@@ -507,6 +509,11 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 						null,
 						category.isEmpty() ? name : category,
 						category);
+				if (arbeitsSaldo != null)
+				{
+					umsatz.setSaldo(arbeitsSaldo);
+					arbeitsSaldo = Math.round((arbeitsSaldo - betrag) * 100.0) / 100.0;
+				}
 				result.add(umsatz);
 			}
 		}
@@ -593,10 +600,16 @@ public class C24SynchronizeJobKontoauszug extends SynchronizeJobKontoauszug impl
 		for (int i = neueUmsaetze.size() - 1; i >= 0; i--)
 		{
 			Umsatz umsatz = neueUmsaetze.get(i);
-			if (getDuplicateById(umsatz) == null)
+			Umsatz existing = getDuplicateById(umsatz);
+			if (existing == null)
 			{
 				umsatz.store();
 				Application.getMessagingFactory().sendMessage(new ImportMessage(umsatz));
+			}
+			else if (existing.getSaldo() == 0.0 && umsatz.getSaldo() != 0.0)
+			{
+				existing.setSaldo(umsatz.getSaldo());
+				existing.store();
 			}
 		}
 	}
